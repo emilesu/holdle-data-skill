@@ -41,7 +41,7 @@ def main():
     print("SIDE_MODULES 共 %d 个文件" % len(mods))
     ok = True
     # 主脚本自身也算
-    for name in ["holdle_data.py", "version.json"] + mods:
+    for name in ["holdle_data.py", "version.json", "history_replay.py", "requirements-replay.txt"] + mods:
         fname = name.split(":")[0]
         path = os.path.join(HERE, fname)
         exists = os.path.exists(path)
@@ -59,7 +59,7 @@ def main():
     if check_remote:
         import urllib.request
         print("\n探测 GitHub raw（推送后才有意义）：")
-        for name in ["holdle_data.py", "version.json"] + mods:
+        for name in ["holdle_data.py", "version.json", "history_replay.py", "requirements-replay.txt"] + mods:
             fname = name.split(":")[0]
             code = "?"
             try:
@@ -78,7 +78,7 @@ def main():
     #    这类错误不会在测试里暴露（被 except 吞掉或被提前 return 跳过），
     #    但 F821（未定义名）一查就出来，成本 0 行新代码。
     print("\n静态检查（ruff F821 未定义名 / F401 未用 import / F841 未用变量）：")
-    _files = [f for f in ("holdle_data.py", "datasource.py", "judge.py")
+    _files = [f for f in ("holdle_data.py", "datasource.py", "judge.py", "history_replay.py")
               if os.path.exists(os.path.join(HERE, f))]
     try:
         _ruff = shutil.which("ruff")

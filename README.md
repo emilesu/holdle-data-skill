@@ -81,3 +81,8 @@ python3 holdle_data.py 600519 ./holdle_data --adjust forward
 
 **注意**：`judge.py` 是随主脚本一起分发的附属模块（自更新会自动下载）。
 若你的目录里没有 `judge.py`，脚本仍能正常拉数据，只是不出判定结果——跑一次 `--auto-update` 即可补齐。
+
+## 可选历史实验客户端（v1.3.0）
+安装官方 MCP 后，可更新现有数据助手并添加 history_replay.py 与 requirements-replay.txt。
+该客户端仅准备公开数据、提交官方服务和保存结果，**不包含私有模拟引擎**。
+安装后不主动消耗额度；仅用户明确提出历史模拟时调用。正式服务须已启用。

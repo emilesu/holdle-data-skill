@@ -471,7 +471,7 @@ def _stale_info(trade_date: pd.Timestamp, today: pd.Timestamp | None = None) -> 
 #  对外主入口（移植自 data_source.load_daily，缓存改为用户目录）
 # ══════════════════════════════════════════════════
 
-def load_daily(symbol: str, adjust: str = "forward", use_cache: bool = True):
+def load_daily(symbol: str, adjust: str = "forward", use_cache: bool = True, return_factors: bool = False):
     """拉取（或读缓存）日线 + 复权价。
 
     ⚠️ 失败时抛 DataUnavailable，**调用方必须据此明确告知用户，禁止用旧数据顶替**。
@@ -521,7 +521,7 @@ def load_daily(symbol: str, adjust: str = "forward", use_cache: bool = True):
         adjust=adjust, from_cache=from_cache,
         is_partial=is_partial, partial_note=partial_note,
     )
-    return out, meta
+    return (out, meta, factors.copy() if factors is not None else None) if return_factors else (out, meta)
 
 
 def to_bars(daily: pd.DataFrame, freq: str = "M") -> pd.DataFrame:
